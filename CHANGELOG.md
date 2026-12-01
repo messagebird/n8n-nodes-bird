@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.63.0
+
+- Listing SMS messages gains a `messaging_profile_id` filter for the messages sent or received under one messaging profile.
+
 ## 0.62.0
 
 - Add `ownership_requirements` to available numbers: the operation and parameters that return the ownership form for the number's country and number type, so you can read it before you buy. Numbers with no form to read omit it.

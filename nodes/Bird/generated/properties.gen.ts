@@ -3250,6 +3250,13 @@ export const birdProperties: INodeProperties[] = [
         description: "Filter by sender (E.164, alphanumeric, or short code; exact match)",
       },
       {
+        displayName: "Messaging Profile ID",
+        name: "messaging_profile_id",
+        type: "string",
+        default: "",
+        description: "Filter by the messaging profile a message was sent or received under",
+      },
+      {
         displayName: "Reference",
         name: "reference",
         type: "string",
