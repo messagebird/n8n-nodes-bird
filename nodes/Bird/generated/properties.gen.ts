@@ -2864,7 +2864,7 @@ export const birdProperties: INodeProperties[] = [
         type: "collection",
         placeholder: "Add Field",
         default: {},
-        description: "Send an 8-bit binary payload instead of `text` or `template`. Requires `category` `transactional` and refuses `options.smart_encoding`. It is sent and charged as one segment.",
+        description: "Send an 8-bit binary payload instead of `text` or `template`. Requires explicit `category` `transactional` on the request (does not inherit a messaging profile's default category), ignores a profile's `smart_encoding`, and refuses `options.smart_encoding: true` (`false` or omitted is accepted). Sent and charged as one segment (`encoding: BINARY`, with `characters` counting decoded octets including `udh`).",
         options: [
           {
             displayName: "Udh",
@@ -2922,7 +2922,7 @@ export const birdProperties: INodeProperties[] = [
         name: "messaging_profile_id",
         type: "string",
         default: "",
-        description: "The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.",
+        description: "The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. Passing `messaging_profile_id` is also required for reply matching (`in_reply_to_message`): when the profile has `inbound.outbound_matching.enabled` set to `true` at acceptance and the message goes out from one of the profile's reply numbers, replies attributed to this profile within the window captured at acceptance can pair with this send unless a later recorded send supersedes it. An otherwise accepted send from that same number without `messaging_profile_id` is not recorded for pairing and cannot itself be matched (a reply can still match an earlier recorded send within its window); API keys limited to specific profiles require `messaging_profile_id` and return `403` `SMSMessagingProfileRequired` without it. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.",
       },
       {
         displayName: "Metadata",
@@ -6279,7 +6279,7 @@ export const birdProperties: INodeProperties[] = [
         name: "country_code",
         type: "string",
         default: "",
-        description: "Filter by the country a number belongs to, as an ISO 3166-1 alpha-2 code",
+        description: "Filter by the country a number belongs to, as an ISO 3166-1 alpha-2 code. A `uifn` number belongs to no country and carries `XX`.",
       },
       {
         displayName: "Number",
@@ -6300,6 +6300,7 @@ export const birdProperties: INodeProperties[] = [
           { name: "Short Code", value: "short_code" },
           { name: "Short Code Fteu", value: "short_code_fteu" },
           { name: "Toll Free", value: "toll_free" },
+          { name: "Uifn", value: "uifn" },
         ],
         default: "",
         description: "Return only allocated numbers of this physical type after applying the country and prefix filters",
@@ -6491,7 +6492,7 @@ export const birdProperties: INodeProperties[] = [
           { name: "Toll Free", value: "toll_free" },
         ],
         default: "",
-        description: "Return only numbers of this physical type after applying the country and prefix filters",
+        description: "Return only numbers of this physical type after applying the country and prefix filters. `uifn` is refused: Bird assigns those numbers and does not sell them.",
       },
       {
         displayName: "Prefix",

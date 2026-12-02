@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.64.0
+
+- Add `uifn` to the number type options of the operations that list your numbers, for universal international freephone numbers (+800). Searching available numbers does not offer it, because Bird assigns these numbers and does not sell them.
+
 ## 0.63.0
 
 - Listing SMS messages gains a `messaging_profile_id` filter for the messages sent or received under one messaging profile.
