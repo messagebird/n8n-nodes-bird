@@ -5243,7 +5243,14 @@ export const birdProperties: INodeProperties[] = [
             name: "url",
             type: "string",
             default: "",
-            description: "Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB.",
+            description: "Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB. Give this or `file_id`, not both.",
+          },
+          {
+            displayName: "File ID",
+            name: "file_id",
+            type: "string",
+            default: "",
+            description: "A file you uploaded with `POST /v1/whatsapp/files`, an audio file of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.",
           },
           {
             displayName: "Voice",
@@ -5274,7 +5281,14 @@ export const birdProperties: INodeProperties[] = [
             name: "url",
             type: "string",
             default: "",
-            description: "Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably.",
+            description: "Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably. Give this or `file_id`, not both.",
+          },
+          {
+            displayName: "File ID",
+            name: "file_id",
+            type: "string",
+            default: "",
+            description: "A file you uploaded with `POST /v1/whatsapp/files`, a document of at most 100 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.",
           },
           {
             displayName: "Caption",
@@ -5312,7 +5326,14 @@ export const birdProperties: INodeProperties[] = [
             name: "url",
             type: "string",
             default: "",
-            description: "Public HTTPS URL fetched at send time. JPEG/PNG, up to 5 MB.",
+            description: "Public HTTPS URL fetched at send time. JPEG/PNG, up to 5 MB. Give this or `file_id`, not both.",
+          },
+          {
+            displayName: "File ID",
+            name: "file_id",
+            type: "string",
+            default: "",
+            description: "A file you uploaded with `POST /v1/whatsapp/files`, a JPEG or PNG image of at most 5 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.",
           },
           {
             displayName: "Caption",
@@ -5492,7 +5513,14 @@ export const birdProperties: INodeProperties[] = [
             name: "url",
             type: "string",
             default: "",
-            description: "Public HTTPS URL fetched at send time. WebP, up to 100 KB static or 500 KB animated.",
+            description: "Public HTTPS URL fetched at send time. WebP, up to 100 KB static or 500 KB animated. Give this or `file_id`, not both.",
+          },
+          {
+            displayName: "File ID",
+            name: "file_id",
+            type: "string",
+            default: "",
+            description: "A file you uploaded with `POST /v1/whatsapp/files`, a WebP sticker, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.",
           },
         ],
       },
@@ -5570,7 +5598,7 @@ export const birdProperties: INodeProperties[] = [
             typeOptions: { multipleValues: true },
             placeholder: "Add Pair",
             default: {},
-            description: "The template's inputs as one map, instead of `components`. Each key is a name in the version's `variables`: a placeholder's own name, or its number (`1`, `2`) for a numbered placeholder, `header_url` (or `header_url_1`, `header_url_2` for a carousel card), `header_filename`, `header_location` and `code` for values with no placeholder, `button_url` (or `button_url_1`, `button_url_2` for a carousel card) for a numbered URL suffix, or an input a parameter binding reads. A media header left out, or whose value is empty, sends the template's approved sample; a template without one, such as one imported from WhatsApp, needs its media URL. A value is a string, number or boolean, except `header_location`, an object with `latitude` and `longitude`, and optionally `name` and `address`. Keys the language does not use are ignored, and `bird` is reserved. At most 16 KB. Send `parameters` or `components`, not both. A template with parameter bindings, or with named variables in a card or a button URL, takes only `parameters`.",
+            description: "The template's inputs as one map, instead of `components`. Each key is a name in the version's `variables`: a placeholder's own name, or its number (`1`, `2`) for a numbered placeholder, `header_url` (or `header_url_1`, `header_url_2` for a carousel card), `header_filename`, `header_location` and `code` for values with no placeholder, `button_url` (or `button_url_1`, `button_url_2` for a carousel card) for a numbered URL suffix, or an input a parameter binding reads. A media header left out, or whose value is empty, sends the template's approved sample; a template without one, such as one imported from WhatsApp, needs its media URL. To send a file uploaded with `POST /v1/whatsapp/files` as the header instead, give its ID as `header_file_id` (or `header_file_id_1`, `header_file_id_2`) in place of the matching `header_url`, unless the template derives `header_url` through a parameter binding or reads it elsewhere, which then takes `header_url`. A value is a string, number or boolean, except `header_location`, an object with `latitude` and `longitude`, and optionally `name` and `address`. Keys the language does not use are ignored, and `bird` is reserved. At most 16 KB. Send `parameters` or `components`, not both. A template with parameter bindings, or with named variables in a card or a button URL, takes only `parameters`.",
             options: [
               {
                 displayName: "Pair",
@@ -5638,7 +5666,14 @@ export const birdProperties: INodeProperties[] = [
             name: "url",
             type: "string",
             default: "",
-            description: "Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB.",
+            description: "Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB. Give this or `file_id`, not both.",
+          },
+          {
+            displayName: "File ID",
+            name: "file_id",
+            type: "string",
+            default: "",
+            description: "A file you uploaded with `POST /v1/whatsapp/files`, an MP4 video of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.",
           },
           {
             displayName: "Caption",

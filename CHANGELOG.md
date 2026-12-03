@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.66.0
+
+- The Send WhatsApp message operation takes a File ID for an image, video, audio, sticker or document, in place of a URL: the ID of a file uploaded to Bird from the same sending number.
+
 ## 0.65.0
 
 - Add `insufficient_quality_or_bid` as a WhatsApp message `last_error.code` (`error.code` on its events), reported instead of `undeliverable`. WhatsApp reports it when it did not deliver a marketing message because of the template's quality or, for a template with a maximum price, its bid.
