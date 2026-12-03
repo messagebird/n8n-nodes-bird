@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.65.0
+
+- Add `insufficient_quality_or_bid` as a WhatsApp message `last_error.code` (`error.code` on its events), reported instead of `undeliverable`. WhatsApp reports it when it did not deliver a marketing message because of the template's quality or, for a template with a maximum price, its bid.
+- The Update a voice number description no longer says that binding a sequence with recording needs preview access, and the Create a voice call description says how to look up the call's sequence run.
+
 ## 0.64.0
 
 - Add `uifn` to the number type options of the operations that list your numbers, for universal international freephone numbers (+800). Searching available numbers does not offer it, because Bird assigns these numbers and does not sell them.
