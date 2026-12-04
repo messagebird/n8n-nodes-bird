@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.67.0
+
+- Add `broadcast_id` to each event the list events operation for an email message returns, so you can attribute opens and clicks to their broadcast. It is null for a send outside a broadcast.
+
 ## 0.66.0
 
 - The Send WhatsApp message operation takes a File ID for an image, video, audio, sticker or document, in place of a URL: the ID of a file uploaded to Bird from the same sending number.
