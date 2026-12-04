@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.68.0
+
+- Add an Include Receiving option to Share DNS Records, which adds the domain's MX records to the email while receiving is enabled.
+
 ## 0.67.0
 
 - Add `broadcast_id` to each event the list events operation for an email message returns, so you can attribute opens and clicks to their broadcast. It is null for a send outside a broadcast.

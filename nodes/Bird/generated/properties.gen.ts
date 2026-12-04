@@ -11801,6 +11801,23 @@ export const birdProperties: INodeProperties[] = [
     description: "Email recipients for the domain's current DNS records. The first address is the direct recipient and the rest are copied on the same email; duplicates are ignored. Any invalid address fails the whole request with `422`. Separate multiple values with a comma.",
   },
   {
+    displayName: "Additional Fields",
+    name: "additionalFields",
+    type: "collection",
+    placeholder: "Add Field",
+    default: {},
+    displayOptions: { show: { resource: ["domains"], operation: ["share_dns_records"] } },
+    options: [
+      {
+        displayName: "Include Receiving",
+        name: "include_receiving",
+        type: "boolean",
+        default: false,
+        description: "Whether to adds the MX records that route the domain's incoming email to Bird. They are included only while receiving is enabled for the domain. Bird's MX records use priority 10. Mail goes to the lowest priority number and is split between records with the same number, so check the domain's existing MX records before publishing these.",
+      },
+    ],
+  },
+  {
     displayName: "Domain",
     name: "domain",
     type: "string",
