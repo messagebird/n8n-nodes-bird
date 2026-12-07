@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.69.0
+
+- Add `no_route_cause` to voice legs when Bird can confirm why a call returned `no_route_found`.
+- The available-number capability filter now suggests MMS alongside SMS and Voice.
+
 ## 0.68.0
 
 - Add an Include Receiving option to Share DNS Records, which adds the domain's MX records to the email while receiving is enabled.

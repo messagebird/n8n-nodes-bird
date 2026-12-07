@@ -6542,6 +6542,7 @@ export const birdProperties: INodeProperties[] = [
         type: "multiOptions",
         options: [
           { name: "SMS", value: "sms" },
+          { name: "Mms", value: "mms" },
           { name: "Voice", value: "voice" },
         ],
         default: [],
