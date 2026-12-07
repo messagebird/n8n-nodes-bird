@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.69.1
+
+- Regenerated API types include the Click-to-WhatsApp `referral` on WhatsApp messages and events. No operation changes.
+
 ## 0.69.0
 
 - Add `no_route_cause` to voice legs when Bird can confirm why a call returned `no_route_found`.
