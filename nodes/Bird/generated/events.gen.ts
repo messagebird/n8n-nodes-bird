@@ -55,6 +55,7 @@ export const birdEvents: Array<{ name: string; value: string; description: strin
   { name: "voice_call.answered", value: "voice_call.answered", description: "The called party answered and media began flowing" },
   { name: "voice_call.ended", value: "voice_call.ended", description: "The call ended after either party hung up or call setup failed" },
   { name: "voice_call.initiated", value: "voice_call.initiated", description: "Call routing began" },
+  { name: "voice_call.transcript_completed", value: "voice_call.transcript_completed", description: "All transcripts for an ended voice call have settled and are ready to read" },
   { name: "whatsapp.accepted", value: "whatsapp.accepted", description: "The API accepted and charged the send request" },
   { name: "whatsapp.delivered", value: "whatsapp.delivered", description: "The message was delivered to the recipient's device" },
   { name: "whatsapp.failed", value: "whatsapp.failed", description: "Message delivery failed permanently" },

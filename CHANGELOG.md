@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.71.0
+
+- Add the `voice_call.transcript_completed` webhook event for settled call transcripts.
+
 ## 0.70.0
 
 - Add the `engagement` filter to listing email messages, to return only messages where a recipient opened, clicked, or unsubscribed.
