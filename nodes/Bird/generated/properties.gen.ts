@@ -912,6 +912,19 @@ export const birdProperties: INodeProperties[] = [
         description: "Limits the response to resources created before this timestamp. Combine it with `created_after` to select a time window. Use an RFC 3339 timestamp with a timezone offset.",
       },
       {
+        displayName: "Engagement",
+        name: "engagement",
+        type: "options",
+        options: [
+          { name: "Not Set", value: "" },
+          { name: "Opened", value: "opened" },
+          { name: "Clicked", value: "clicked" },
+          { name: "Unsubscribed", value: "unsubscribed" },
+        ],
+        default: "",
+        description: "Return only messages where at least one recipient opened, clicked, or unsubscribed. Only messages still in the log can match: a recent click on an older message does not extend how long that message is kept.",
+      },
+      {
         displayName: "From",
         name: "from",
         type: "string",

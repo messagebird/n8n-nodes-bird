@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.70.0
+
+- Add the `engagement` filter to listing email messages, to return only messages where a recipient opened, clicked, or unsubscribed.
+
 ## 0.69.1
 
 - Regenerated API types include the Click-to-WhatsApp `referral` on WhatsApp messages and events. No operation changes.
