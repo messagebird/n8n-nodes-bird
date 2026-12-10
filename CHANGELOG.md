@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.72.0
+
+- Add the `amb.payment.updated` webhook event type for Apple Pay requests in Apple Messages conversations. Each event has the payment's new status and version, so you can learn whether the customer paid.
+- Update the Bird node description to reflect all supported channels and resources, and clarify the Bird API credential help and 403 error text.
+
 ## 0.71.0
 
 - Add the `voice_call.transcript_completed` webhook event for settled call transcripts.

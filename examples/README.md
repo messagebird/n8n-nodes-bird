@@ -1,21 +1,21 @@
-# @messagebird/n8n-nodes-bird — Example Workflows
+# @messagebird/n8n-nodes-bird example workflows
 
 Ready-to-import workflows showing what the Bird node is for. Each one runs against real Bird operations and carries its own setup notes on the canvas.
 
 ## How to import
 
 1. Open your n8n instance.
-2. Go to **Workflows → New Workflow → More options (⋮) → Import from File**.
-3. Select the `.json` file and click **Import**.
+2. Go to **Workflows** > **New Workflow** > **More options** > **Import from File**.
+3. Select the `.json` file and select **Import**.
 4. Follow the **Setup Instructions** sticky note in the workflow, then add your **Bird API** credential.
 
-Every example needs an API key from the Bird dashboard, under **API keys**. The key's region prefix (`bk_eu1_…`, `bk_us1_…`) selects the API host, so there is nothing else to configure. Each workflow's setup note lists the scopes its key needs.
+Each example needs an API key from the Bird dashboard under **API keys**. The key's region prefix (`bk_eu1_…`, `bk_us1_…`) selects the API host, so no other credential configuration is needed. To run the **Bird API** credential test in n8n, grant `workspace:read` in addition to the workflow action scopes listed below.
 
 ---
 
 ## Examples
 
-### 01 — Contact Form → Welcome Email
+### 01: Contact form to welcome email
 
 **File:** `01-contact-form-welcome-email.json`
 
@@ -25,11 +25,11 @@ An n8n form captures a mailing-list sign-up and Bird sends the welcome email str
 
 **Bird operations:** `email › send`
 
-**Scopes:** `emails`
+**Action scopes:** `emails:write` (plus `workspace:read` for the credential test)
 
 ---
 
-### 02 — Order Shipped → SMS from a Stored Template
+### 02: Order shipped to SMS from a stored template
 
 **File:** `02-order-shipped-sms-template.json`
 
@@ -39,13 +39,13 @@ Your order system posts to a webhook and Bird sends the shipping SMS from a temp
 
 **Bird operations:** `sms › send`
 
-**Scopes:** `sms`
+**Action scopes:** `sms:write` (plus `workspace:read` for the credential test)
 
-A template supplies the sender and the copy, so **Text**, **From** and **Category** are left empty when one is used.
+A stored template supplies the copy and category, so leave **Text** and **Category** empty. For a workspace-authored template, replace the placeholder **From** (`+12025550199`) with a configured workspace sender (or set **Messaging Profile ID** and remove **From**); built-in `bird_*` templates select their own sender and reject **From**.
 
 ---
 
-### 03 — Bounce & Complaint Handler
+### 03: Bounce and complaint handler
 
 **File:** `03-bounce-complaint-handler.json`
 
@@ -55,6 +55,6 @@ Bird Trigger fires on `email.bounced` and `email.complained`. The address is add
 
 **Bird operations:** `email › send`, `suppression › add`
 
-**Scopes:** `webhooks`, `emails`, `suppressions`
+**Action scopes:** `webhooks:write`, `emails:write`, `email_management:write` (plus `workspace:read` for the credential test)
 
-Activating the workflow registers the Bird webhook for you, and every delivery is verified before the workflow runs. Each event carries `type`, `timestamp` and `data`; the address is at `data.recipient`.
+Before activating, replace both the placeholder **From** address (`alerts@goldcrest.example`, using a sender on a domain verified in Bird) and the **To** mailbox (`deliverability@goldcrest.example`). Activating the workflow registers the Bird webhook for you, and every delivery is verified before the workflow runs. Each event carries `type`, `timestamp`, and `data`; the address is at `data.recipient`.

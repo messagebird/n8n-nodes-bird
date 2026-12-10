@@ -26,7 +26,8 @@ export class Bird implements INodeType {
     group: ["output"],
     version: 1,
     subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
-    description: "Send email over Bird and read your sending data",
+    description:
+      "Send email, SMS, and WhatsApp messages, run verifications, and manage Bird resources",
     defaults: { name: "Bird" },
     inputs: [NodeConnectionTypes.Main],
     outputs: [NodeConnectionTypes.Main],

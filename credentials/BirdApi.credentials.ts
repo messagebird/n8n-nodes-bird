@@ -27,7 +27,7 @@ export class BirdApi implements ICredentialType {
       typeOptions: { password: true },
       required: true,
       default: "",
-      description: `A Bird API key, created in the Bird dashboard under API keys, near the bottom of the sidebar. The key is all this node needs — there is nothing else to configure. Grant the scopes covering the operations your workflows use; the full set this node can call: ${CREDENTIAL_SCOPES.join(", ")}.`,
+      description: `A Bird API key created in the Bird dashboard under API keys. No other credential fields are required. Grant the scopes covering the operations your workflows use; the full set this node can call: ${CREDENTIAL_SCOPES.join(", ")}.`,
     },
   ];
 
@@ -57,7 +57,7 @@ export class BirdApi implements ICredentialType {
         properties: {
           value: 403,
           message:
-            "The API key is valid but has not been granted the workspace scope (read). Grant it in the Bird dashboard under API keys, near the bottom of the sidebar, then retest.",
+            "The API key is valid, but access was denied. Check that the key has the workspace:read scope under API keys in the Bird dashboard and that your workspace IP or access policy permits this host, then retest.",
         },
       },
     ],

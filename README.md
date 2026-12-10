@@ -2,7 +2,7 @@
 
 The official [Bird](https://bird.com) node, verified by [n8n](https://n8n.io). Send email, SMS, and WhatsApp messages, manage contacts, run verification steps, and look up delivery status in your workflows.
 
-📚 **Bird API documentation:** https://bird.com/docs
+See the [Bird API documentation](https://bird.com/docs) for guides and API reference.
 
 ## Installation
 
@@ -14,11 +14,11 @@ Install from the nodes panel on n8n Cloud or a self-hosted instance with verifie
 4. Select **Install** to install the node for your instance.
 5. The Bird node is now available in your workflows.
 
-On a self-hosted instance that has not enabled community nodes in the panel, use **Settings → Community Nodes → Install** and enter `@messagebird/n8n-nodes-bird`. Requires n8n 2.x on Node.js 20 or later.
+On a self-hosted instance that has not enabled community nodes in the panel, open **Settings** > **Community Nodes** > **Install** and enter `@messagebird/n8n-nodes-bird`. Requires n8n 2.x on Node.js 20 or later.
 
 ## Operations
 
-The **Bird** node covers the public Bird API: email and SMS sends, delivery status and event timelines, WhatsApp, verification, templates, sending domains, suppressions, inbound routes, webhooks, statistics, lookup, and more. Resources and operations mirror the API reference at https://bird.com/docs/api. Four areas are deliberately out: publishing and subscribing on Realtime, which needs an app key and secret this credential cannot hold (managing Realtime apps and keys is included); the attachment and media downloads, which return bytes rather than the JSON a workflow item carries; redirect-based media fetches; and authoring reusable email templates (sending an existing email template, and listing the ones a workspace has, are covered).
+The **Bird** node covers the public Bird API: email and SMS sends, delivery status and event timelines, WhatsApp, verification, templates, sending domains, suppressions, inbound routes, webhooks, statistics, lookup, and more. Resources and operations mirror the [Bird API reference](https://bird.com/docs/api). Four areas are deliberately out: publishing and subscribing on Realtime, which needs an app key and secret this credential cannot hold (managing Realtime apps and keys is included); the attachment and media downloads, which return bytes rather than the JSON a workflow item carries; redirect-based media fetches; and authoring reusable email templates (sending an existing email template, and listing the ones a workspace has, are covered).
 
 <details>
 <summary><strong>190 operations across 23 resources</strong></summary>
@@ -55,17 +55,17 @@ The **Bird Trigger** node starts a workflow when Bird delivers a subscribed even
 
 ## Examples
 
-[`examples/`](examples/) carries ready-to-import workflows, each with its setup notes on the canvas:
+[`examples/`](https://github.com/messagebird/n8n-nodes-bird/tree/main/examples) carries ready-to-import workflows, each with its setup notes on the canvas:
 
-- **[Contact form → welcome email](examples/01-contact-form-welcome-email.json)** — an n8n form captures a sign-up and Bird sends the welcome email.
-- **[Order shipped → SMS from a stored template](examples/02-order-shipped-sms-template.json)** — a webhook triggers an SMS whose copy and translations live in Bird, not the workflow.
-- **[Bounce & complaint handler](examples/03-bounce-complaint-handler.json)** — Bird Trigger suppresses the address and notifies the team.
+- **[Contact form to welcome email](https://github.com/messagebird/n8n-nodes-bird/blob/main/examples/01-contact-form-welcome-email.json)**: An n8n form captures a sign-up and Bird sends the welcome email.
+- **[Order shipped to SMS from a stored template](https://github.com/messagebird/n8n-nodes-bird/blob/main/examples/02-order-shipped-sms-template.json)**: A webhook triggers an SMS whose copy and translations are stored in Bird.
+- **[Bounce and complaint handler](https://github.com/messagebird/n8n-nodes-bird/blob/main/examples/03-bounce-complaint-handler.json)**: Bird Trigger suppresses the address and notifies the team (replace both the placeholder **From** sender with a verified domain and the **To** team mailbox before activating).
 
-Import one with **Workflows → New Workflow → More options (⋮) → Import from File**. [`examples/README.md`](examples/README.md) lists the operations and the API-key scopes each needs.
+Import a workflow with **Workflows** > **New Workflow** > **More options** > **Import from File**. [`examples/README.md`](https://github.com/messagebird/n8n-nodes-bird/blob/main/examples/README.md) lists the operations and the API-key scopes each workflow needs.
 
 ## Credentials
 
-Create an API key in the Bird dashboard under **API keys**, near the bottom of the sidebar, and paste it into the **Bird API** credential. The key is all the node needs — nothing else to configure. The credential's help text lists the scopes the key needs; the credential test verifies the key against your workspace.
+Create an API key in the Bird dashboard under **API keys** and paste it into the **Bird API** credential. No other credential fields are required. The credential's help text lists the scopes the key needs, and the credential test verifies the key against your workspace.
 
 ## Limitations
 
@@ -73,4 +73,4 @@ An email has to fit in 20 MB once assembled, counting each attachment at its lar
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/messagebird/n8n-nodes-bird/blob/main/LICENSE)

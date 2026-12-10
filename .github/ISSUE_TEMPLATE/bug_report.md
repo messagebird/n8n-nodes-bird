@@ -6,7 +6,7 @@ labels: bug
 
 **Describe the bug** A clear description of what went wrong.
 
-**To reproduce** The node, resource and operation, and what you had configured. An exported workflow JSON is ideal — remove your credentials first.
+**To reproduce** The node, resource, operation, and configuration. An exported workflow JSON is ideal (remove your credentials first).
 
 **Expected behavior** What you expected to happen.
 

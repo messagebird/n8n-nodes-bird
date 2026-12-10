@@ -15,7 +15,7 @@
     },
     {
       "parameters": {
-        "content": "### Setup\n\n1. Add your **Bird API** credential; the key needs the `sms` scope.\n2. Create the SMS template in Bird and put its slug in **Template → Slug**.\n3. Add one **Parameters** row per template variable.\n\n**Note:** a template supplies the sender and the copy, so `Text`, `From` and `Category` must be left empty when you use one.",
+        "content": "### Setup\n\n1. Add your **Bird API** credential; grant `sms:write` for this workflow (plus `workspace:read` for the n8n credential test).\n2. Create the SMS template in Bird and put its slug in **Template > Slug**.\n3. Replace **From** (`+12025550199`) with a configured workspace sender (or set **Messaging Profile ID** and remove **From**). Built-in `bird_*` templates select their own sender and reject **From**.\n4. Add one **Parameters** row per template variable.\n\n**Note:** a stored template supplies the copy and category, so leave `Text` and `Category` empty.",
         "height": 320,
         "width": 440,
         "color": 5
@@ -43,6 +43,7 @@
         "operation": "send",
         "to": "={{ $json[\"body\"][\"phone\"] }}",
         "additionalFields": {
+          "from": "+12025550199",
           "template": {
             "slug": "order-shipped",
             "parameters": {

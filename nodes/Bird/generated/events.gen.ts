@@ -5,6 +5,7 @@ export const birdEvents: Array<{ name: string; value: string; description: strin
   { name: "amb.conversation_closed", value: "amb.conversation_closed", description: "A customer conversation closed. Closing a conversation is not a message." },
   { name: "amb.conversation_reopened", value: "amb.conversation_reopened", description: "An existing customer conversation reopened after it had closed" },
   { name: "amb.conversation_started", value: "amb.conversation_started", description: "A customer conversation opened for the first time" },
+  { name: "amb.payment.updated", value: "amb.payment.updated", description: "An Apple Messages for Business payment changed durable state. Consumers deduplicate by payment ID and version and ignore older versions." },
   { name: "amb.received", value: "amb.received", description: "Bird received an ordinary customer message from Apple. Invitation responses are excluded." },
   { name: "amb.rejected", value: "amb.rejected", description: "Bird refused an outbound message before acceptance. This message has no accepted event." },
   { name: "amb.send_failed", value: "amb.send_failed", description: "An accepted outbound message could not be handed to Apple. The message snapshot carries the failure detail." },
