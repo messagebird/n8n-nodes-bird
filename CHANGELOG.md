@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.73.0
+
+- Add the `amb.invitation.sent`, `amb.invitation.send_failed`, `amb.invitation.rejected`, `amb.invitation.accepted`, and `amb.invitation.declined` webhook event types to the Bird trigger node.
+- **Breaking:** Adding a Competitive Insights watched brand through the generic API call action (**Make an API call** in Make, an HTTP Request node using the Bird credential in n8n) now starts a recurring charge, monthly by default, to your organization's wallet for each brand your plan does not include, and returns 402 when the wallet cannot pay the first billing period. Bird periodically buys back eligible paused brands in any of your organization's workspaces once the wallet can pay, so check the paused brands list in the dashboard and remove the ones you no longer want before topping up and retrying, and review scenarios and workflows that add brands.
+- **Breaking:** Competitive Insights report reads through the generic API call action (**Make an API call** in Make, an HTTP Request node using the Bird credential in n8n) are now charged to your organization's wallet once a watched brand's monthly included requests are used, and return 402 when the wallet cannot pay; repeating the same request from the same workspace within 24 hours of a paid answer, while its watched brands are unchanged, returns that answer for free unless it sets `refresh`. Review scenarios and workflows that poll these reports.
+- **Breaking:** Removing an active Competitive Insights watched brand, including one your plan includes, through the generic API call action (**Make an API call** in Make, an HTTP Request node using the Bird credential in n8n) now keeps it, still counting toward your organization's watched-brand limit, until its current billing period ends, so adding a different brand straight after can fail with the brand-limit error; a paused brand, or one you started watching before watched brands were paid, is still removed at once.
+- Recognize the Competitive Insights spend-cap error (E24007) by its code when classifying API errors.
+- The Competitive Insights brand-limit error (E10017) now explains which watched brands count toward the limit and when a removed or paused brand frees its slot.
+
 ## 0.72.1
 
 - The Bird Trigger's `email.rejected` event now says the API stopped sending the email, and no longer lists content as a cause.
