@@ -2986,7 +2986,7 @@ export const birdProperties: INodeProperties[] = [
             name: "ignore_suppression",
             type: "boolean",
             default: false,
-            description: "Whether to send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; `true` on a `marketing` or `service` message returns `422`, as does any use before Bird enables it for your workspace. Omit it to use the setting of the profile in `messaging_profile_id`.",
+            description: "Whether to send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; an effective `true` on a `marketing` or `service` message returns `422`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; any send whose effective `ignore_suppression` is `true` (set on the request or inherited from `messaging_profile_id`) returns `422` without that workspace grant. Self-managed STOP confirmations do not need this option: leave it unset or `false` (or set `false` explicitly to override a profile's `true`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply). Omit it to use the setting of the profile in `messaging_profile_id`.",
           },
           {
             displayName: "Callback URL",
@@ -7492,6 +7492,13 @@ export const birdProperties: INodeProperties[] = [
         default: "",
         description: "Only endpoints delivering to exactly this URL. Several endpoints can share a URL, so this finds matches for a setup to reuse; it does not prevent a duplicate.",
       },
+      {
+        displayName: "Oauth Profile ID",
+        name: "oauth_profile_id",
+        type: "string",
+        default: "",
+        description: "Only endpoints linked to this workspace OAuth profile ID (including paused endpoints). Cannot be combined with `mcp_owner`.",
+      },
     ],
   },
   {
@@ -7668,6 +7675,13 @@ export const birdProperties: INodeProperties[] = [
         type: "string",
         default: "",
         description: "Human-readable label for this endpoint, up to 256 characters",
+      },
+      {
+        displayName: "Oauth Profile ID",
+        name: "oauth_profile_id",
+        type: "string",
+        default: "",
+        description: "Optional workspace OAuth profile ID (`wop_` prefix) for plain webhook destinations",
       },
     ],
   },
@@ -8027,6 +8041,13 @@ export const birdProperties: INodeProperties[] = [
             description: "Mailbox to receive events for. Must belong to this workspace; a mailbox outside it returns `422`.",
           },
         ],
+      },
+      {
+        displayName: "Oauth Profile ID",
+        name: "oauth_profile_id",
+        type: "string",
+        default: "",
+        description: "Replace the linked workspace OAuth profile ID (`wop_` prefix). Omit to keep unchanged, or send null to unlink.",
       },
       {
         displayName: "Status",

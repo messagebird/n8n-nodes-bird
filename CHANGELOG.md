@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.72.1
+
+- The Bird Trigger's `email.rejected` event now says the API stopped sending the email, and no longer lists content as a cause.
+
 ## 0.72.0
 
 - Add the `amb.payment.updated` webhook event type for Apple Pay requests in Apple Messages conversations. Each event has the payment's new status and version, so you can learn whether the customer paid.
