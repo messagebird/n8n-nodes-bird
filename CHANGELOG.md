@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.74.0
+
+- Expose eSIM balance check time and confirmed unavailability separately from the last measurement.
+- Documents the contacts quota refusal E10034.
+
 ## 0.73.0
 
 - Add the `amb.invitation.sent`, `amb.invitation.send_failed`, `amb.invitation.rejected`, `amb.invitation.accepted`, and `amb.invitation.declined` webhook event types to the Bird trigger node.

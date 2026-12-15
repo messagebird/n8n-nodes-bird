@@ -6623,7 +6623,7 @@ export const birdProperties: INodeProperties[] = [
             name: "identity_id",
             type: "string",
             default: "",
-            description: "An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. An ID belonging to another organization is rejected.",
+            description: "An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. The party must belong to this workspace.",
           },
         ],
       },
