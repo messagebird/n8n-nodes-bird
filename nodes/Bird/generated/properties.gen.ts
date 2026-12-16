@@ -26,7 +26,7 @@ export const birdProperties: INodeProperties[] = [
       { name: "SMS Suppression", value: "sms_suppressions", description: "Manage who an SMS sender may not message" },
       { name: "SMS Template", value: "sms_templates", description: "Browse the SMS templates available to the workspace" },
       { name: "Suppression", value: "suppression", description: "Manage the email suppression list" },
-      { name: "Verify", value: "verify", description: "Send one-time passcodes and check them" },
+      { name: "Verify", value: "verify", description: "Verify recipients" },
       { name: "Voice", value: "voice", description: "Place and read calls, read legs and statistics, and configure Voice" },
       { name: "Webhook", value: "webhooks", description: "Manage outbound webhook endpoints" },
       { name: "WhatsApp", value: "whatsapp", description: "Send WhatsApp messages, connect its senders, and read templates and stats" },
@@ -6122,7 +6122,7 @@ export const birdProperties: INodeProperties[] = [
               { name: "Whatsapp", value: "whatsapp" },
             ],
             default: [],
-            description: "Reorder or narrow the delivery channels for this request. List channel names in the order to try them; a channel you omit is not used for this request, and a channel not already enabled for the recipient is ignored. A list that leaves no usable channel fails the request with `422`. Omit the field to use the configured order.",
+            description: "Reorder or narrow the delivery channels for this request. List channel names in the order to try them; a channel you omit is not used for this request, and a channel not already enabled for the recipient is ignored. A list that leaves no usable channel fails the request with `422`. Omit the field to use the configured order. Flash Call uses separate create and check operations. Including `flash_call` here returns `422 E13044`.",
           },
           {
             displayName: "Code Length",

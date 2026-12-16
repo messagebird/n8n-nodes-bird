@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.74.1
+
+- Verify operation help now distinguishes passcode checks from Flash Call checks.
+
 ## 0.74.0
 
 - Expose eSIM balance check time and confirmed unavailability separately from the last measurement.
