@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.75.0
+
+- Tag-statistics operations report HTTP 422 error messages and remediation text when a requested tag-value period has incomplete coverage.
+
 ## 0.74.1
 
 - Verify operation help now distinguishes passcode checks from Flash Call checks.
