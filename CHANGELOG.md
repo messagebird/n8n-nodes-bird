@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.75.1
+
+- Clarify that an activated eSIM can have an unknown service end when its supplier lifetime is unspecified.
+
 ## 0.75.0
 
 - Tag-statistics operations report HTTP 422 error messages and remediation text when a requested tag-value period has incomplete coverage.
