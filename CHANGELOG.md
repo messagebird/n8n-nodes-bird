@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.76.1
+
+- Voice leg responses now report `dialer_attempt_invalid` in `rejection_reason` when the dialer attempt is invalid and `dialer_outside_window` when local calling hours prevent the call.
+
 ## 0.76.0
 
 - Add `topic_unsubscribed` and `topic_not_subscribed` as email `rejection_reason` values on email events, email recipients, and `email.rejected` webhook events.
