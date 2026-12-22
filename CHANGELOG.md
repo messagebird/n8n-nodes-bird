@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.76.0
+
+- Add `topic_unsubscribed` and `topic_not_subscribed` as email `rejection_reason` values on email events, email recipients, and `email.rejected` webhook events.
+- The Voice Get Leg and List Legs operations return `suppressed` in `rejection_reason` when an outbound call is refused because the number must not be called.
+
 ## 0.75.1
 
 - Clarify that an activated eSIM can have an unknown service end when its supplier lifetime is unspecified.
