@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.76.2
+
+- Add `is_prefetched` to the `email.opened` webhook event so you can filter known automated pixel fetches without calling the events API. The field is `true` for automated loads such as Apple Mail Privacy Protection or Gmail pre-display prefetching, `false` when not identified as automated (including standard Gmail image-proxy opens), and `null` when unclassified. `false` does not prove a person opened the message, and events recorded before the field existed omit it on retry or replay.
+
 ## 0.76.1
 
 - Voice leg responses now report `dialer_attempt_invalid` in `rejection_reason` when the dialer attempt is invalid and `dialer_outside_window` when local calling hours prevent the call.
