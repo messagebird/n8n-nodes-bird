@@ -5377,7 +5377,7 @@ export const birdProperties: INodeProperties[] = [
         type: "collection",
         placeholder: "Add Field",
         default: {},
-        description: "Reply buttons, a list, a link button, media cards, or a location/contact request. Requires an open customer service window; unsupported for groups.",
+        description: "Reply buttons, a list, a link button, media cards, a location/contact/call-permission request, or a call button. Requires an open customer service window; unsupported for groups.",
         options: [
           {
             displayName: "Body Text",
@@ -5412,14 +5412,14 @@ export const birdProperties: INodeProperties[] = [
             name: "footer_text",
             type: "string",
             default: "",
-            description: "Small print below the body. Unsupported for carousel and request kinds.",
+            description: "Small print below the body. Unsupported for `voice_call`, carousel and request kinds.",
           },
           {
             displayName: "Header",
             name: "header",
             type: "json",
             default: "",
-            description: "For `list`: text only. For `button` and `cta_url`: text, image, video, or document. Unsupported for carousel and request kinds.",
+            description: "For `list`: text only. For `button`, `cta_url` and `voice_call`: text, image, video, or document. Unsupported for carousel and request kinds.",
           },
           {
             displayName: "List",
@@ -5434,15 +5434,24 @@ export const birdProperties: INodeProperties[] = [
             type: "options",
             options: [
               { name: "Button", value: "button" },
+              { name: "Call Permission Request", value: "call_permission_request" },
               { name: "Carousel", value: "carousel" },
               { name: "Cta URL", value: "cta_url" },
               { name: "List", value: "list" },
               { name: "Location Request Message", value: "location_request_message" },
               { name: "Not Set", value: "" },
               { name: "Request Contact Info", value: "request_contact_info" },
+              { name: "Voice Call", value: "voice_call" },
             ],
             default: "",
             description: "Message kind; determines which content field to supply",
+          },
+          {
+            displayName: "Voice Call",
+            name: "voice_call",
+            type: "json",
+            default: "",
+            description: "The call button of a `voice_call` message. Optional; without it WhatsApp shows its own label and keeps the button active for 7 days.",
           },
         ],
       },
@@ -5618,7 +5627,7 @@ export const birdProperties: INodeProperties[] = [
             typeOptions: { multipleValues: true },
             placeholder: "Add Pair",
             default: {},
-            description: "The template's inputs as one map, instead of `components`. Each key is a name in the version's `variables`: a placeholder's own name, or its number (`1`, `2`) for a numbered placeholder, `header_url` (or `header_url_1`, `header_url_2` for a carousel card), `header_filename`, `header_location` and `code` for values with no placeholder, `button_url` (or `button_url_1`, `button_url_2` for a carousel card) for a numbered URL suffix, or an input a parameter binding reads. A media header left out, or whose value is empty, sends the template's approved sample; a template without one, such as one imported from WhatsApp, needs its media URL. To send a file uploaded with `POST /v1/whatsapp/files` as the header instead, give its ID as `header_file_id` (or `header_file_id_1`, `header_file_id_2`) in place of the matching `header_url`, unless the template derives `header_url` through a parameter binding or reads it elsewhere, which then takes `header_url`. A value is a string, number or boolean, except `header_location`, an object with `latitude` and `longitude`, and optionally `name` and `address`. Keys the language does not use are ignored, and `bird` is reserved. At most 16 KB. Send `parameters` or `components`, not both. A template with parameter bindings, or with named variables in a card or a button URL, takes only `parameters`.",
+            description: "The template's inputs as one map, instead of `components`. Each key is a name in the version's `variables`: a placeholder's own name, or its number (`1`, `2`) for a numbered placeholder, `header_url` (or `header_url_1`, `header_url_2` for a carousel card), `header_filename`, `header_location` and `code` for values with no placeholder, `button_url` (or `button_url_1`, `button_url_2` for a carousel card) for a numbered URL suffix, `button_payload` for your own reference on a `voice_call` button (at most 512 characters), or an input a parameter binding reads. A media header left out, or whose value is empty, sends the template's approved sample; a template without one, such as one imported from WhatsApp, needs its media URL. To send a file uploaded with `POST /v1/whatsapp/files` as the header instead, give its ID as `header_file_id` (or `header_file_id_1`, `header_file_id_2`) in place of the matching `header_url`, unless the template derives `header_url` through a parameter binding or reads it elsewhere, which then takes `header_url`. A value is a string, number or boolean, except `header_location`, an object with `latitude` and `longitude`, and optionally `name` and `address`. Keys the language does not use are ignored, and `bird` is reserved. At most 16 KB. Send `parameters` or `components`, not both. A template with parameter bindings, or with named variables in a card or a button URL, takes only `parameters`.",
             options: [
               {
                 displayName: "Pair",
@@ -7400,7 +7409,7 @@ export const birdProperties: INodeProperties[] = [
           { name: "Workspace", value: "workspace" },
         ],
         default: "",
-        description: "Return only suppressions with this scope. Every suppression is workspace-wide, so `workspace` returns all of them without narrowing the results. The other five values, `category`, `audience`, `topic`, `contact` and `domain`, always come back with an empty page.",
+        description: "Deprecated: omit `scope_type`. Every suppression is workspace-wide, so `workspace` returns all suppressions without narrowing the results. The other five values (`category`, `audience`, `topic`, `contact`, and `domain`) always return an empty page.",
       },
     ],
   },

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.78.0
+
+- Sending a WhatsApp interactive message now offers the `call_permission_request` and `voice_call` types, to ask a contact for permission to call them or to send a button that calls your number.
+
 ## 0.77.0
 
 - Add optional `topic_id` support on email sends, SMTP configs, and preferences, plus `email.topic_unsubscribed`, `email.topic.created`, `email.topic.updated`, `email.topic.archived`, and `email.topic.restored` events on the webhook trigger.
