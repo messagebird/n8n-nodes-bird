@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.78.1
+
+- Add optional `topic_id` to mailbox compose and thread message reply requests.
+
 ## 0.78.0
 
 - Sending a WhatsApp interactive message now offers the `call_permission_request` and `voice_call` types, to ask a contact for permission to call them or to send a button that calls your number.

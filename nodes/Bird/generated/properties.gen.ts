@@ -10154,6 +10154,13 @@ export const birdProperties: INodeProperties[] = [
         default: "",
         description: "Plain-text body. At least one of html or text must be provided.",
       },
+      {
+        displayName: "Topic ID",
+        name: "topic_id",
+        type: "string",
+        default: "",
+        description: "Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.",
+      },
     ],
   },
   {
@@ -10954,6 +10961,13 @@ export const birdProperties: INodeProperties[] = [
         type: "string",
         default: "",
         description: "Plain-text body of the reply. At least one of html or text must be provided.",
+      },
+      {
+        displayName: "Topic ID",
+        name: "topic_id",
+        type: "string",
+        default: "",
+        description: "Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.",
       },
     ],
   },
